@@ -82,12 +82,32 @@
       };
     </script>
 
+    <!-- Web Awesome: layout utilities + animation component -->
+    <link
+      rel="stylesheet"
+      href="https://ka-f.webawesome.com/webawesome@3.14.0/styles/themes/default.css" />
+    <link
+      rel="stylesheet"
+      href="https://ka-f.webawesome.com/webawesome@3.14.0/styles/utilities.css" />
+    <script
+      type="module"
+      src="https://ka-f.webawesome.com/webawesome@3.14.0/webawesome.loader.js"></script>
+    <script>
+      // Hide reveal targets until <wa-animation> is defined; fail open if the CDN is slow.
+      document.documentElement.classList.add("wa-reveal");
+      setTimeout(() => {
+        if (!customElements.get("wa-animation"))
+          document.documentElement.classList.remove("wa-reveal");
+      }, 4000);
+    </script>
+    <style>
+      html.wa-reveal wa-animation:not(:defined) > * {
+        opacity: 0;
+      }
+    </style>
+
     <!-- Alpine.js -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <!-- PostHog Analytics -->
     <script>
@@ -200,7 +220,7 @@
       class="fixed top-0 w-full bg-warm-cream/95 backdrop-blur-md z-50 border-b border-warm-amber/20"
       x-data="{ isOpen: false }">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center py-4">
+        <div class="wa-split py-4">
           <div class="flex items-center">
             <a href="/" class="text-2xl font-bold text-warm-charcoal">
               Tech<span class="text-warm-blue">Nick</span>AI
@@ -208,7 +228,7 @@
           </div>
 
           <!-- Desktop Menu -->
-          <div class="hidden md:flex space-x-8">
+          <div class="hidden md:flex wa-cluster wa-gap-xl">
             <a
               href="/#about"
               class="text-warm-charcoal hover:text-warm-blue transition-colors duration-300">
@@ -284,35 +304,44 @@
     <!-- Hero -->
     <section class="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto">
-        <div class="grid lg:grid-cols-3 gap-12 items-start min-w-0">
-          <div class="lg:col-span-2 min-w-0" data-aos="fade-up">
-            <p class="text-warm-amber font-semibold mb-4 text-lg">
-              Free and open source
-            </p>
-            <h1
-              class="text-4xl lg:text-5xl font-bold mb-6 leading-tight text-warm-charcoal">
-              Stop re-explaining yourself to your AI
-            </h1>
-            <p class="text-lg text-warm-charcoal/75 leading-relaxed mb-4">
-              Your assistant isn't dumb. It just improvises a slightly different answer
-              every time, because your standards live in your head. Skills are those
-              standards, written down once in plain English, loaded automatically when
-              your assistant recognizes the situation.
-            </p>
-            <p class="text-warm-charcoal/70 leading-relaxed mb-4">
-              Copy the setup prompt and paste it into Claude. It asks what you want to
-              be better at, shows you the few skills that fit, and waits for your yes
-              before saving anything.
-            </p>
-            <p class="text-warm-charcoal/70 leading-relaxed">
-              These are not a prompt roundup. They are the procedures running four AI
-              agents that work every day on research, money, code, and communication.
-              Each one loads the 13 to 18 of these that fit its job.
-            </p>
-          </div>
-
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
           <div
-            x-data="{
+            class="wa-flank:end wa-gap-3xl wa-align-items-start min-w-0"
+            style="--flank-size: 20rem; --content-percentage: 55%">
+            <div class="min-w-0">
+              <p class="text-warm-amber font-semibold mb-4 text-lg">
+                Free and open source
+              </p>
+              <h1
+                class="text-4xl lg:text-5xl font-bold mb-6 leading-tight text-warm-charcoal">
+                Stop re-explaining yourself to your AI
+              </h1>
+              <p class="text-lg text-warm-charcoal/75 leading-relaxed mb-4">
+                Your assistant isn't dumb. It just improvises a slightly different
+                answer every time, because your standards live in your head. Skills are
+                those standards, written down once in plain English, loaded
+                automatically when your assistant recognizes the situation.
+              </p>
+              <p class="text-warm-charcoal/70 leading-relaxed mb-4">
+                Copy the setup prompt and paste it into Claude. It asks what you want to
+                be better at, shows you the few skills that fit, and waits for your yes
+                before saving anything.
+              </p>
+              <p class="text-warm-charcoal/70 leading-relaxed">
+                These are not a prompt roundup. They are the procedures running four AI
+                agents that work every day on research, money, code, and communication.
+                Each one loads the 13 to 18 of these that fit its job.
+              </p>
+            </div>
+
+            <div
+              x-data="{
               text: `Help me add a few new skills to my AI from:
 https://github.com/TechNickAI/hermes-skills
 
@@ -361,609 +390,682 @@ for my yes before making a change.`,
                 }
               },
             }"
-            class="min-w-0 lg:sticky lg:top-28"
-            data-aos="fade-up"
-            data-aos-delay="100">
-            <div class="bg-white p-6 rounded-3xl shadow-lg border border-warm-amber/20">
-              <h2 class="text-lg font-bold text-warm-charcoal mb-2">Set it up</h2>
-              <p class="text-sm text-warm-charcoal/65 mb-2">
-                One prompt. Nothing is saved until you approve it.
-              </p>
-              <p class="text-sm text-warm-charcoal/55 mb-5">
-                Uses Claude, which is a ChatGPT-style app with a free plan. ChatGPT
-                can't do this yet. (Also
-                <a
-                  href="https://github.com/NousResearch/hermes-agent"
-                  class="text-warm-blue hover:underline"
-                  >Hermes</a
-                >, if you run your own agent.)
-              </p>
-              <button
-                @click="copy()"
-                class="w-full bg-warm-charcoal text-white px-6 py-4 rounded-full font-semibold hover:bg-warm-blue transition-colors duration-300">
-                <span x-show="!copied">Copy the setup prompt</span>
-                <span x-show="copied" style="display: none">Copied</span>
-              </button>
-              <p
-                x-show="failed"
-                style="display: none"
-                class="mt-4 text-sm text-warm-charcoal/75">
-                Your browser blocked the copy. Open
-                <span class="font-semibold">See exactly what you're copying</span>
-                below and copy the text by hand.
-              </p>
+              class="min-w-0 lg:sticky lg:top-28">
               <div
-                x-show="copied"
-                style="display: none"
-                class="mt-4 text-sm text-warm-charcoal/75">
-                <p class="font-semibold text-warm-charcoal mb-2">Finish in Claude:</p>
-                <ol class="list-decimal list-inside space-y-1">
-                  <li>
-                    Start a new chat. (A normal chat, not Customize &rsaquo; Skills,
-                    which only takes file uploads.)
-                  </li>
-                  <li>Paste the message and send it.</li>
-                  <li>
-                    It asks what you want help with, then shows what it suggests.
-                    Nothing is added until you approve it.
-                  </li>
-                </ol>
-                <a
-                  href="https://claude.ai/new"
-                  target="_blank"
-                  rel="noopener"
-                  class="mt-4 block w-full text-center border border-warm-charcoal/25 text-warm-charcoal px-6 py-3 rounded-full font-semibold hover:border-warm-blue hover:text-warm-blue transition-colors duration-300">
-                  Open Claude
-                </a>
-                <p class="text-xs text-warm-charcoal/50 mt-2">
-                  Don't have it? The
+                class="bg-white p-6 rounded-3xl shadow-lg border border-warm-amber/20">
+                <h2 class="text-lg font-bold text-warm-charcoal mb-2">Set it up</h2>
+                <p class="text-sm text-warm-charcoal/65 mb-2">
+                  One prompt. Nothing is saved until you approve it.
+                </p>
+                <p class="text-sm text-warm-charcoal/55 mb-5">
+                  Uses Claude, which is a ChatGPT-style app with a free plan. ChatGPT
+                  can't do this yet. (Also
                   <a
-                    href="https://claude.ai/download"
+                    href="https://github.com/NousResearch/hermes-agent"
+                    class="text-warm-blue hover:underline"
+                    >Hermes</a
+                  >, if you run your own agent.)
+                </p>
+                <button
+                  @click="copy()"
+                  class="w-full bg-warm-charcoal text-white px-6 py-4 rounded-full font-semibold hover:bg-warm-blue transition-colors duration-300">
+                  <span x-show="!copied">Copy the setup prompt</span>
+                  <span x-show="copied" style="display: none">Copied</span>
+                </button>
+                <p
+                  x-show="failed"
+                  style="display: none"
+                  class="mt-4 text-sm text-warm-charcoal/75">
+                  Your browser blocked the copy. Open
+                  <span class="font-semibold">See exactly what you're copying</span>
+                  below and copy the text by hand.
+                </p>
+                <div
+                  x-show="copied"
+                  style="display: none"
+                  class="mt-4 text-sm text-warm-charcoal/75">
+                  <p class="font-semibold text-warm-charcoal mb-2">Finish in Claude:</p>
+                  <ol class="list-decimal list-inside space-y-1">
+                    <li>
+                      Start a new chat. (A normal chat, not Customize &rsaquo; Skills,
+                      which only takes file uploads.)
+                    </li>
+                    <li>Paste the message and send it.</li>
+                    <li>
+                      It asks what you want help with, then shows what it suggests.
+                      Nothing is added until you approve it.
+                    </li>
+                  </ol>
+                  <a
+                    href="https://claude.ai/new"
                     target="_blank"
                     rel="noopener"
-                    class="text-warm-blue hover:underline"
-                    >free app</a
-                  >
-                  works fine.
-                </p>
+                    class="mt-4 block w-full text-center border border-warm-charcoal/25 text-warm-charcoal px-6 py-3 rounded-full font-semibold hover:border-warm-blue hover:text-warm-blue transition-colors duration-300">
+                    Open Claude
+                  </a>
+                  <p class="text-xs text-warm-charcoal/50 mt-2">
+                    Don't have it? The
+                    <a
+                      href="https://claude.ai/download"
+                      target="_blank"
+                      rel="noopener"
+                      class="text-warm-blue hover:underline"
+                      >free app</a
+                    >
+                    works fine.
+                  </p>
+                </div>
+                <details class="mt-4">
+                  <summary
+                    class="cursor-pointer text-sm text-warm-charcoal/55 hover:text-warm-blue">
+                    See exactly what you're copying
+                  </summary>
+                  <pre
+                    class="mt-3 bg-warm-cream border border-warm-amber/20 rounded-lg p-4 text-xs leading-relaxed whitespace-pre-wrap break-words text-warm-charcoal/80"
+                    x-text="text"></pre>
+                </details>
               </div>
-              <details class="mt-4">
-                <summary
-                  class="cursor-pointer text-sm text-warm-charcoal/55 hover:text-warm-blue">
-                  See exactly what you're copying
-                </summary>
-                <pre
-                  class="mt-3 bg-warm-cream border border-warm-amber/20 rounded-lg p-4 text-xs leading-relaxed whitespace-pre-wrap break-words text-warm-charcoal/80"
-                  x-text="text"></pre>
-              </details>
             </div>
           </div>
-        </div>
+        </wa-animation>
       </div>
     </section>
 
     <!-- The skills -->
     <section class="py-20 bg-warm-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12" data-aos="fade-up">
-          <h2 class="text-3xl lg:text-4xl font-bold mb-4 text-warm-charcoal">
-            What's in the library
-          </h2>
-          <p class="text-xl text-warm-charcoal/70 max-w-3xl">
-            You don't need to pick from this list. The setup prompt asks what you want
-            and suggests a few. This is just what's in there.
-          </p>
-          <p class="text-warm-charcoal/60 max-w-3xl mt-3">
-            Every name links to the skill itself, so you can read exactly what it tells
-            your AI to do before you install it.
-          </p>
-        </div>
-        <div class="mt-12 first:mt-10" data-aos="fade-up">
-          <h3 class="text-lg font-semibold text-warm-charcoal">
-            Research and decisions
-          </h3>
-          <p class="text-sm text-warm-charcoal/60 mt-1">
-            When you need to know something, or decide something.
-          </p>
-          <div class="grid md:grid-cols-2 gap-4 mt-4">
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/deep-dive/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >deep-dive</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                “Go figure this out” comes back with a recommendation and what would
-                change it, instead of a reading list.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Consults several different AI models on Hermes; on Claude it uses Claude
-                alone.
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/mob-check/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >mob-check</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                What real people are saying right now on Reddit, X, and YouTube, not the
-                SEO version.
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/grok-search/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >grok-search</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Live web and X search when it needs what happened today.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">Needs an xAI account</p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/multi-review/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >multi-review</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Runs a draft, plan, or decision past several critical angles before you
-                send it.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Reviews with several different AI models on Hermes; on Claude, Claude
-                reviews its own work.
-              </p>
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
+          <div class="mb-12">
+            <h2 class="text-3xl lg:text-4xl font-bold mb-4 text-warm-charcoal">
+              What's in the library
+            </h2>
+            <p class="text-xl text-warm-charcoal/70 max-w-3xl">
+              You don't need to pick from this list. The setup prompt asks what you want
+              and suggests a few. This is just what's in there.
+            </p>
+            <p class="text-warm-charcoal/60 max-w-3xl mt-3">
+              Every name links to the skill itself, so you can read exactly what it
+              tells your AI to do before you install it.
+            </p>
+          </div>
+        </wa-animation>
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
+          <div class="mt-12">
+            <h3 class="text-lg font-semibold text-warm-charcoal">
+              Research and decisions
+            </h3>
+            <p class="text-sm text-warm-charcoal/60 mt-1">
+              When you need to know something, or decide something.
+            </p>
+            <div class="wa-grid wa-gap-m mt-4" style="--min-column-size: 26rem">
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/deep-dive/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >deep-dive</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  "Go figure this out" comes back with a recommendation and what would
+                  change it, instead of a reading list.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Consults several different AI models on Hermes; on Claude it uses
+                  Claude alone.
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/mob-check/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >mob-check</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  What real people are saying right now on Reddit, X, and YouTube, not
+                  the SEO version.
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/grok-search/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >grok-search</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Live web and X search when it needs what happened today.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">Needs an xAI account</p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/multi-review/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >multi-review</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Runs a draft, plan, or decision past several critical angles before
+                  you send it.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Reviews with several different AI models on Hermes; on Claude, Claude
+                  reviews its own work.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="mt-12 first:mt-10" data-aos="fade-up">
-          <h3 class="text-lg font-semibold text-warm-charcoal">
-            Getting work finished
-          </h3>
-          <p class="text-sm text-warm-charcoal/60 mt-1">
-            For work that drags on, stalls, or piles up.
-          </p>
-          <div class="grid md:grid-cols-2 gap-4 mt-4">
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/keep-going/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >keep-going</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                It finishes the job instead of stopping to ask you which option you
-                want.
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/project-steward/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >project-steward</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Runs a portfolio of long projects like a chief of staff.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Hermes only · Needs a Telegram bot
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/email-steward/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >email-steward</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Triages inboxes on a schedule and surfaces only what needs you.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Hermes only · Needs your email connected
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/engineering/address-pr-comments/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >address-pr-comments</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                For engineers: triages code review feedback and fixes what’s valid.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                For developers, needs GitHub
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/engineering/pr-review-sweep/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >pr-review-sweep</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Nightly sweep of merged PRs for unhandled review comments.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Hermes only · For developers, needs GitHub
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="mt-12 first:mt-10" data-aos="fade-up">
-          <h3 class="text-lg font-semibold text-warm-charcoal">Making things</h3>
-          <p class="text-sm text-warm-charcoal/60 mt-1">
-            Turning messy input into something you can hand to a person.
-          </p>
-          <div class="grid md:grid-cols-2 gap-4 mt-4">
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/google-docs/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >google-docs</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Turns messy notes into a real, formatted Google Doc.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Needs your Google account
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/google-sheets/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >google-sheets</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Builds a real spreadsheet from raw data, formatted and ready to use.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Needs your Google account
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/google-slides/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >google-slides</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Turns an outline into a presentation deck.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Needs your Google account
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/engineering/diagram-rendering/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >diagram-rendering</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Describe a diagram in words, get a real image back.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">Some setup required</p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/engineering/mini-app/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >mini-app</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Runs the little web apps your agent serves.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Hermes only · Server setup required
-              </p>
+        </wa-animation>
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
+          <div class="mt-12">
+            <h3 class="text-lg font-semibold text-warm-charcoal">
+              Getting work finished
+            </h3>
+            <p class="text-sm text-warm-charcoal/60 mt-1">
+              For work that drags on, stalls, or piles up.
+            </p>
+            <div class="wa-grid wa-gap-m mt-4" style="--min-column-size: 26rem">
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/keep-going/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >keep-going</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  It finishes the job instead of stopping to ask you which option you
+                  want.
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/project-steward/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >project-steward</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Runs a portfolio of long projects like a chief of staff.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Hermes only · Needs a Telegram bot
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/email-steward/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >email-steward</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Triages inboxes on a schedule and surfaces only what needs you.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Hermes only · Needs your email connected
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/engineering/address-pr-comments/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >address-pr-comments</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  For engineers: triages code review feedback and fixes what's valid.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  For developers, needs GitHub
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/engineering/pr-review-sweep/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >pr-review-sweep</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Nightly sweep of merged PRs for unhandled review comments.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Hermes only · For developers, needs GitHub
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="mt-12 first:mt-10" data-aos="fade-up">
-          <h3 class="text-lg font-semibold text-warm-charcoal">Reaching people</h3>
-          <p class="text-sm text-warm-charcoal/60 mt-1">
-            Your assistant talking to the outside world.
-          </p>
-          <div class="grid md:grid-cols-2 gap-4 mt-4">
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/vapi-calls/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >vapi-calls</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                It places an actual phone call: a booking, a confirmation, a reminder.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">Needs a Vapi account</p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/imessage-bluebubbles/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >imessage-bluebubbles</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Read and send iMessage from your assistant (Mac).
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">Mac only, some setup</p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/report/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >report</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                File feedback from any session.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">Hermes only</p>
-            </div>
-          </div>
-        </div>
-        <div class="mt-12 first:mt-10" data-aos="fade-up">
-          <h3 class="text-lg font-semibold text-warm-charcoal">How your AI works</h3>
-          <p class="text-sm text-warm-charcoal/60 mt-1">
-            Its judgment, its memory, and its own upkeep.
-          </p>
-          <div class="grid md:grid-cols-2 gap-4 mt-4">
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/trust-framework/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >trust-framework</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Rules for when it acts on its own versus checks with you, and how it
-                earns more rope.
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/recall/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >recall</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Picks up where you left off, across sessions.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">Hermes only</p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/memory-cleanup/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >memory-cleanup</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Trims a bloated memory file without losing the facts that matter.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">Hermes only</p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/moa-solve/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >moa-solve</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Throws a hard problem at several AI models and pulls out the best
-                answer.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">Hermes only</p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/skill-librarian/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >skill-librarian</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Audits its own skills: duplicates, dead weight, and why one didn’t fire.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Written for Hermes&#x27; skill layout, so on Claude it advises rather
-                than fully audits.
-              </p>
-            </div>
-            <div
-              class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
-              <h3 class="font-semibold text-warm-charcoal">
-                <a
-                  href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/robustify-doctor/SKILL.md"
-                  class="hover:text-warm-blue transition-colors duration-300"
-                  >robustify-doctor</a
-                >
-              </h3>
-              <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
-                Tells you whether your agent is actually healthy.
-              </p>
-              <p class="text-xs text-warm-charcoal/45 mt-2">
-                Hermes only · For your own agent&#x27;s setup
-              </p>
+        </wa-animation>
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
+          <div class="mt-12">
+            <h3 class="text-lg font-semibold text-warm-charcoal">Making things</h3>
+            <p class="text-sm text-warm-charcoal/60 mt-1">
+              Turning messy input into something you can hand to a person.
+            </p>
+            <div class="wa-grid wa-gap-m mt-4" style="--min-column-size: 26rem">
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/google-docs/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >google-docs</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Turns messy notes into a real, formatted Google Doc.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Needs your Google account
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/google-sheets/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >google-sheets</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Builds a real spreadsheet from raw data, formatted and ready to use.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Needs your Google account
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/google-slides/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >google-slides</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Turns an outline into a presentation deck.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Needs your Google account
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/engineering/diagram-rendering/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >diagram-rendering</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Describe a diagram in words, get a real image back.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">Some setup required</p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/engineering/mini-app/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >mini-app</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Runs the little web apps your agent serves.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Hermes only · Server setup required
+                </p>
+              </div>
             </div>
           </div>
-        </div>
+        </wa-animation>
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
+          <div class="mt-12">
+            <h3 class="text-lg font-semibold text-warm-charcoal">Reaching people</h3>
+            <p class="text-sm text-warm-charcoal/60 mt-1">
+              Your assistant talking to the outside world.
+            </p>
+            <div class="wa-grid wa-gap-m mt-4" style="--min-column-size: 26rem">
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/vapi-calls/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >vapi-calls</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  It places an actual phone call: a booking, a confirmation, a reminder.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">Needs a Vapi account</p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/productivity/imessage-bluebubbles/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >imessage-bluebubbles</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Read and send iMessage from your assistant (Mac).
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">Mac only, some setup</p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/report/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >report</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  File feedback from any session.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">Hermes only</p>
+              </div>
+            </div>
+          </div>
+        </wa-animation>
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
+          <div class="mt-12">
+            <h3 class="text-lg font-semibold text-warm-charcoal">How your AI works</h3>
+            <p class="text-sm text-warm-charcoal/60 mt-1">
+              Its judgment, its memory, and its own upkeep.
+            </p>
+            <div class="wa-grid wa-gap-m mt-4" style="--min-column-size: 26rem">
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/trust-framework/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >trust-framework</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Rules for when it acts on its own versus checks with you, and how it
+                  earns more rope.
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/recall/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >recall</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Picks up where you left off, across sessions.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">Hermes only</p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/memory-cleanup/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >memory-cleanup</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Trims a bloated memory file without losing the facts that matter.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">Hermes only</p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/moa-solve/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >moa-solve</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Throws a hard problem at several AI models and pulls out the best
+                  answer.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">Hermes only</p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/skill-librarian/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >skill-librarian</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Audits its own skills: duplicates, dead weight, and why one didn't
+                  fire.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Written for Hermes&#x27; skill layout, so on Claude it advises rather
+                  than fully audits.
+                </p>
+              </div>
+              <div
+                class="bg-white rounded-xl p-5 border border-warm-amber/20 hover:border-warm-blue/40 transition-colors duration-300">
+                <h3 class="font-semibold text-warm-charcoal">
+                  <a
+                    href="https://github.com/TechNickAI/hermes-skills/blob/main/skills/core/robustify-doctor/SKILL.md"
+                    class="hover:text-warm-blue transition-colors duration-300"
+                    >robustify-doctor</a
+                  >
+                </h3>
+                <p class="text-warm-charcoal/70 mt-1 text-sm leading-relaxed">
+                  Tells you whether your agent is actually healthy.
+                </p>
+                <p class="text-xs text-warm-charcoal/45 mt-2">
+                  Hermes only · For your own agent&#x27;s setup
+                </p>
+              </div>
+            </div>
+          </div>
+        </wa-animation>
       </div>
     </section>
 
     <!-- Trust -->
     <section class="py-20 bg-warm-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white p-8 rounded-3xl shadow-lg" data-aos="fade-up">
-          <h2 class="text-2xl font-bold mb-6 text-warm-charcoal">
-            Before anything is installed
-          </h2>
-          <ul class="space-y-3 text-warm-charcoal/75">
-            <li>
-              It asks what you want to be better at, then suggests a few skills rather
-              than installing everything.
-            </li>
-            <li>
-              It shows you each one in plain English and where the files would live,
-              then waits for your yes before saving or replacing anything.
-            </li>
-          </ul>
-          <p class="text-sm text-warm-charcoal/55 mt-5">
-            Skills are readable text files, not programs, and your AI follows them the
-            way it follows any instruction. Some can direct it to use accounts and tools
-            you have connected, so read what it proposes before approving, the same as
-            any AI output. Every skill is public on
-            <a
-              href="https://github.com/TechNickAI/hermes-skills"
-              class="text-warm-blue hover:underline"
-              >GitHub</a
-            >, and you can delete one at any time.
-          </p>
-        </div>
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
+          <div class="bg-white p-8 rounded-3xl shadow-lg">
+            <h2 class="text-2xl font-bold mb-6 text-warm-charcoal">
+              Before anything is installed
+            </h2>
+            <ul class="space-y-3 text-warm-charcoal/75">
+              <li>
+                It asks what you want to be better at, then suggests a few skills rather
+                than installing everything.
+              </li>
+              <li>
+                It shows you each one in plain English and where the files would live,
+                then waits for your yes before saving or replacing anything.
+              </li>
+            </ul>
+            <p class="text-sm text-warm-charcoal/55 mt-5">
+              Skills are readable text files, not programs, and your AI follows them the
+              way it follows any instruction. Some can direct it to use accounts and
+              tools you have connected, so read what it proposes before approving, the
+              same as any AI output. Every skill is public on
+              <a
+                href="https://github.com/TechNickAI/hermes-skills"
+                class="text-warm-blue hover:underline"
+                >GitHub</a
+              >, and you can delete one at any time.
+            </p>
+          </div>
+        </wa-animation>
       </div>
     </section>
 
     <!-- If the chat cannot fetch -->
     <section class="pb-16 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto">
-        <div class="bg-white p-8 rounded-3xl shadow-lg" data-aos="fade-up">
-          <h2 class="text-2xl font-bold mb-3 text-warm-charcoal">
-            If Claude says it can't open the link
-          </h2>
-          <p class="text-warm-charcoal/70 mb-4 max-w-2xl">
-            The Claude website and phone app can only open pages they found in a search,
-            so they sometimes refuse a link handed to them directly. Claude Code and the
-            desktop app don't have this limit. When it happens, install the file
-            instead:
-          </p>
-          <ol
-            class="list-decimal list-inside space-y-2 text-warm-charcoal/75 max-w-2xl mb-5">
-            <li>
-              Download a skill from
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
+          <div class="bg-white p-8 rounded-3xl shadow-lg">
+            <h2 class="text-2xl font-bold mb-3 text-warm-charcoal">
+              If Claude says it can't open the link
+            </h2>
+            <p class="text-warm-charcoal/70 mb-4 max-w-2xl">
+              The Claude website and phone app can only open pages they found in a
+              search, so they sometimes refuse a link handed to them directly. Claude
+              Code and the desktop app don't have this limit. When it happens, install
+              the file instead:
+            </p>
+            <ol
+              class="list-decimal list-inside space-y-2 text-warm-charcoal/75 max-w-2xl mb-5">
+              <li>
+                Download a skill from
+                <a
+                  href="https://github.com/TechNickAI/hermes-skills/releases/latest"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-warm-blue hover:underline"
+                  >the releases page</a
+                >. Each one is a small
+                <span class="font-mono text-sm">.skill</span> file.
+              </li>
+              <li>In Claude, open Customize, then Skills, then Add.</li>
+              <li>Upload the file. It stays available in every future chat.</li>
+            </ol>
+            <p class="text-warm-charcoal/70 mb-3">Good ones to start with:</p>
+            <ul class="space-y-2 text-warm-charcoal/75 mb-5">
+              <li>
+                <a
+                  href="https://github.com/TechNickAI/hermes-skills/releases/latest/download/keep-going.skill"
+                  class="text-warm-blue hover:underline font-semibold"
+                  >keep-going</a
+                >
+                — finishes the work instead of stopping to ask which option you want.
+              </li>
+              <li>
+                <a
+                  href="https://github.com/TechNickAI/hermes-skills/releases/latest/download/mob-check.skill"
+                  class="text-warm-blue hover:underline font-semibold"
+                  >mob-check</a
+                >
+                — what real people say about something, not the SEO version.
+              </li>
+              <li>
+                <a
+                  href="https://github.com/TechNickAI/hermes-skills/releases/latest/download/trust-framework.skill"
+                  class="text-warm-blue hover:underline font-semibold"
+                  >trust-framework</a
+                >
+                — decides when to act on its own and when to ask you first.
+              </li>
+            </ul>
+            <p class="text-sm text-warm-charcoal/55">
+              These three work fully in the Claude app and need no setup. Every skill in
+              the library is on
               <a
                 href="https://github.com/TechNickAI/hermes-skills/releases/latest"
                 target="_blank"
                 rel="noopener"
                 class="text-warm-blue hover:underline"
                 >the releases page</a
-              >. Each one is a small <span class="font-mono text-sm">.skill</span> file.
-            </li>
-            <li>In Claude, open Customize, then Skills, then Add.</li>
-            <li>Upload the file. It stays available in every future chat.</li>
-          </ol>
-          <p class="text-warm-charcoal/70 mb-3">Good ones to start with:</p>
-          <ul class="space-y-2 text-warm-charcoal/75 mb-5">
-            <li>
-              <a
-                href="https://github.com/TechNickAI/hermes-skills/releases/latest/download/keep-going.skill"
-                class="text-warm-blue hover:underline font-semibold"
-                >keep-going</a
-              >
-              — finishes the work instead of stopping to ask which option you want.
-            </li>
-            <li>
-              <a
-                href="https://github.com/TechNickAI/hermes-skills/releases/latest/download/mob-check.skill"
-                class="text-warm-blue hover:underline font-semibold"
-                >mob-check</a
-              >
-              — what real people say about something, not the SEO version.
-            </li>
-            <li>
-              <a
-                href="https://github.com/TechNickAI/hermes-skills/releases/latest/download/trust-framework.skill"
-                class="text-warm-blue hover:underline font-semibold"
-                >trust-framework</a
-              >
-              — decides when to act on its own and when to ask you first.
-            </li>
-          </ul>
-          <p class="text-sm text-warm-charcoal/55">
-            These three work fully in the Claude app and need no setup. Every skill in
-            the library is on
-            <a
-              href="https://github.com/TechNickAI/hermes-skills/releases/latest"
-              target="_blank"
-              rel="noopener"
-              class="text-warm-blue hover:underline"
-              >the releases page</a
-            >.
-          </p>
-        </div>
+              >.
+            </p>
+          </div>
+        </wa-animation>
       </div>
     </section>
 
     <!-- Closing action -->
     <section class="py-16 bg-warm-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          x-data="{
+        <wa-animation
+          name="fadeInUp"
+          duration="800"
+          easing="easeOutCubic"
+          fill="both"
+          iterations="1"
+          data-reveal>
+          <div
+            x-data="{
             text: `Help me add a few new skills to my AI from:
 https://github.com/TechNickAI/hermes-skills
 
@@ -1007,36 +1109,36 @@ for my yes before making a change.`,
               }
             },
           }"
-          class="bg-white p-8 rounded-3xl shadow-lg"
-          data-aos="fade-up">
-          <h2 class="text-2xl font-bold mb-3 text-warm-charcoal">
-            Ready to stop repeating yourself?
-          </h2>
-          <p class="text-warm-charcoal/70 mb-6 max-w-2xl">
-            Tell it what you want to be better at. It suggests a few skills and shows
-            them to you before anything is installed.
-          </p>
-          <button
-            @click="copy()"
-            class="w-full sm:w-auto bg-warm-charcoal text-white px-8 py-4 rounded-full font-semibold hover:bg-warm-blue transition-colors duration-300">
-            <span x-show="!copied">Copy the setup prompt</span>
-            <span x-show="copied" style="display: none">Copied</span>
-          </button>
-          <p
-            x-show="copied"
-            style="display: none"
-            class="mt-4 text-sm text-warm-charcoal/75">
-            Paste it into a new
-            <a
-              href="https://claude.ai/new"
-              target="_blank"
-              rel="noopener"
-              class="text-warm-blue hover:underline"
-              >Claude chat</a
-            >
-            and send it.
-          </p>
-        </div>
+            class="bg-white p-8 rounded-3xl shadow-lg">
+            <h2 class="text-2xl font-bold mb-3 text-warm-charcoal">
+              Ready to stop repeating yourself?
+            </h2>
+            <p class="text-warm-charcoal/70 mb-6 max-w-2xl">
+              Tell it what you want to be better at. It suggests a few skills and shows
+              them to you before anything is installed.
+            </p>
+            <button
+              @click="copy()"
+              class="w-full sm:w-auto bg-warm-charcoal text-white px-8 py-4 rounded-full font-semibold hover:bg-warm-blue transition-colors duration-300">
+              <span x-show="!copied">Copy the setup prompt</span>
+              <span x-show="copied" style="display: none">Copied</span>
+            </button>
+            <p
+              x-show="copied"
+              style="display: none"
+              class="mt-4 text-sm text-warm-charcoal/75">
+              Paste it into a new
+              <a
+                href="https://claude.ai/new"
+                target="_blank"
+                rel="noopener"
+                class="text-warm-blue hover:underline"
+                >Claude chat</a
+              >
+              and send it.
+            </p>
+          </div>
+        </wa-animation>
       </div>
     </section>
 
@@ -1057,12 +1159,41 @@ for my yes before making a change.`,
       </div>
     </footer>
 
-    <script>
-      AOS.init({
-        duration: 800,
-        easing: "ease-in-out",
-        once: true,
-      });
+    <script type="module">
+      // Scroll reveals powered by Web Awesome's <wa-animation>.
+      await customElements.whenDefined("wa-animation");
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const offsets = {
+        fadeInUp: "translate3d(0, 40px, 0)",
+        fadeInLeft: "translate3d(-40px, 0, 0)",
+        fadeInRight: "translate3d(40px, 0, 0)",
+      };
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.closest("wa-animation").play = true;
+            observer.unobserve(entry.target);
+          }
+        },
+        { rootMargin: "0px 0px -10% 0px" }
+      );
+      for (const anim of document.querySelectorAll("wa-animation[data-reveal]")) {
+        if (reduce) {
+          anim.duration = 0;
+          anim.delay = 0;
+          anim.play = true;
+          continue;
+        }
+        const from = offsets[anim.name];
+        if (from) {
+          anim.keyframes = [
+            { opacity: 0, transform: from },
+            { opacity: 1, transform: "none" },
+          ];
+        }
+        observer.observe(anim.firstElementChild);
+      }
     </script>
   </body>
 </html>

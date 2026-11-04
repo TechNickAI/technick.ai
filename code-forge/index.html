@@ -85,12 +85,32 @@
       };
     </script>
 
+    <!-- Web Awesome: layout utilities + animation component -->
+    <link
+      rel="stylesheet"
+      href="https://ka-f.webawesome.com/webawesome@3.14.0/styles/themes/default.css" />
+    <link
+      rel="stylesheet"
+      href="https://ka-f.webawesome.com/webawesome@3.14.0/styles/utilities.css" />
+    <script
+      type="module"
+      src="https://ka-f.webawesome.com/webawesome@3.14.0/webawesome.loader.js"></script>
+    <script>
+      // Hide reveal targets until <wa-animation> is defined; fail open if the CDN is slow.
+      document.documentElement.classList.add("wa-reveal");
+      setTimeout(() => {
+        if (!customElements.get("wa-animation"))
+          document.documentElement.classList.remove("wa-reveal");
+      }, 4000);
+    </script>
+    <style>
+      html.wa-reveal wa-animation:not(:defined) > * {
+        opacity: 0;
+      }
+    </style>
+
     <!-- Alpine.js -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
     <!-- PostHog Analytics -->
     <script>
@@ -203,7 +223,7 @@
       class="fixed top-0 w-full bg-warm-cream/95 backdrop-blur-md z-50 border-b border-warm-amber/20"
       x-data="{ isOpen: false }">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center py-4">
+        <div class="wa-split py-4">
           <div class="flex items-center">
             <a href="/" class="text-2xl font-bold text-warm-charcoal">
               Tech<span class="text-warm-blue">Nick</span>AI
@@ -211,7 +231,7 @@
           </div>
 
           <!-- Desktop Menu -->
-          <div class="hidden md:flex space-x-8">
+          <div class="hidden md:flex wa-cluster wa-gap-xl">
             <a
               href="/#about"
               class="text-warm-charcoal hover:text-warm-blue transition-colors duration-300">
@@ -329,32 +349,39 @@
       <!-- Hero Section -->
       <section class="pt-32 pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div class="max-w-7xl mx-auto relative z-10">
-          <div class="text-center" data-aos="fade-up">
-            <h1 class="text-5xl lg:text-6xl font-bold mb-4">
-              <span class="text-warm-blue"> The Code Forge </span>
-            </h1>
-            <p
-              class="text-xl lg:text-2xl text-warm-charcoal/80 mb-6 max-w-4xl mx-auto leading-relaxed font-light">
-              Where ideas are tempered with love and shaped into tools that serve
-            </p>
-            <p class="text-lg text-warm-charcoal/70 max-w-3xl mx-auto mb-8">
-              Open source projects built at the intersection of AI, developer
-              experience, and conscious technology. From production MCP gateways to
-              heart-centered prompts, these tools emerge from a commitment to building
-              technology that enhances human potential.
-            </p>
-            <p class="text-sm text-warm-charcoal/50 mb-8">
-              The technical portfolio behind
-              <a href="/career" class="text-warm-blue hover:underline"
-                >25+ years shipping code</a
-              >.
-            </p>
+          <wa-animation
+            name="fadeInUp"
+            duration="800"
+            easing="easeOutCubic"
+            fill="both"
+            iterations="1"
+            data-reveal>
+            <div class="text-center">
+              <h1 class="text-5xl lg:text-6xl font-bold mb-4">
+                <span class="text-warm-blue"> The Code Forge </span>
+              </h1>
+              <p
+                class="text-xl lg:text-2xl text-warm-charcoal/80 mb-6 max-w-4xl mx-auto leading-relaxed font-light">
+                Where ideas are tempered with love and shaped into tools that serve
+              </p>
+              <p class="text-lg text-warm-charcoal/70 max-w-3xl mx-auto mb-8">
+                Open source projects built at the intersection of AI, developer
+                experience, and conscious technology. From production MCP gateways to
+                heart-centered prompts, these tools emerge from a commitment to building
+                technology that enhances human potential.
+              </p>
+              <p class="text-sm text-warm-charcoal/50 mb-8">
+                The technical portfolio behind
+                <a href="/career" class="text-warm-blue hover:underline"
+                  >25+ years shipping code</a
+                >.
+              </p>
 
-            <!-- Stats from GitHub -->
-            <div
-              class="flex justify-center gap-8 mb-12"
-              x-data="{ commits: '17,000+', repos: '130+' }"
-              x-init="
+              <!-- Stats from GitHub -->
+              <div
+                class="wa-cluster wa-gap-xl wa-justify-content-center mb-12"
+                x-data="{ commits: '17,000+', repos: '130+' }"
+                x-init="
               fetch('../data/stats.json')
                 .then(r => r.json())
                 .then(data => {
@@ -363,697 +390,789 @@
                 })
                 .catch(() => {})
             ">
-              <div class="text-center">
-                <div class="text-3xl font-bold text-warm-blue" x-text="commits">
-                  17,000+
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-warm-blue" x-text="commits">
+                    17,000+
+                  </div>
+                  <div class="text-xs text-warm-charcoal/60">GitHub Commits</div>
                 </div>
-                <div class="text-xs text-warm-charcoal/60">GitHub Commits</div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-warm-blue" x-text="repos">
+                    130+
+                  </div>
+                  <div class="text-xs text-warm-charcoal/60">Repositories</div>
+                </div>
               </div>
-              <div class="text-center">
-                <div class="text-3xl font-bold text-warm-blue" x-text="repos">130+</div>
-                <div class="text-xs text-warm-charcoal/60">Repositories</div>
-              </div>
-            </div>
 
-            <!-- Filter Buttons -->
-            <div class="flex flex-wrap justify-center gap-4 mb-12">
-              <button
-                @click="activeFilter = 'all'"
-                :class="activeFilter === 'all' ? 'bg-warm-blue text-white' : 'bg-white text-warm-charcoal hover:bg-warm-charcoal/5'"
-                class="px-6 py-3 rounded-full font-semibold transition-all duration-200 ease-out border-2 border-warm-blue focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px]">
-                All Projects
-              </button>
-              <button
-                @click="activeFilter = 'production'"
-                :class="activeFilter === 'production' ? 'bg-green-600 text-white' : 'bg-white text-warm-charcoal hover:bg-warm-charcoal/5'"
-                class="px-6 py-3 rounded-full font-semibold transition-all duration-200 ease-out border-2 border-green-600 focus:outline-none focus:ring-4 focus:ring-green-600/30 min-h-[48px]">
-                Production
-              </button>
-              <button
-                @click="activeFilter = 'active'"
-                :class="activeFilter === 'active' ? 'bg-blue-600 text-white' : 'bg-white text-warm-charcoal hover:bg-warm-charcoal/5'"
-                class="px-6 py-3 rounded-full font-semibold transition-all duration-200 ease-out border-2 border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/30 min-h-[48px]">
-                Active Development
-              </button>
-              <button
-                @click="activeFilter = 'legacy'"
-                :class="activeFilter === 'legacy' ? 'bg-gray-600 text-white' : 'bg-white text-warm-charcoal hover:bg-warm-charcoal/5'"
-                class="px-6 py-3 rounded-full font-semibold transition-all duration-200 ease-out border-2 border-gray-600 focus:outline-none focus:ring-4 focus:ring-gray-600/30 min-h-[48px]">
-                Legacy
-              </button>
+              <!-- Filter Buttons -->
+              <div class="wa-cluster wa-gap-m wa-justify-content-center mb-12">
+                <button
+                  @click="activeFilter = 'all'"
+                  :class="activeFilter === 'all' ? 'bg-warm-blue text-white' : 'bg-white text-warm-charcoal hover:bg-warm-charcoal/5'"
+                  class="px-6 py-3 rounded-full font-semibold transition-all duration-200 ease-out border-2 border-warm-blue focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px]">
+                  All Projects
+                </button>
+                <button
+                  @click="activeFilter = 'production'"
+                  :class="activeFilter === 'production' ? 'bg-green-600 text-white' : 'bg-white text-warm-charcoal hover:bg-warm-charcoal/5'"
+                  class="px-6 py-3 rounded-full font-semibold transition-all duration-200 ease-out border-2 border-green-600 focus:outline-none focus:ring-4 focus:ring-green-600/30 min-h-[48px]">
+                  Production
+                </button>
+                <button
+                  @click="activeFilter = 'active'"
+                  :class="activeFilter === 'active' ? 'bg-blue-600 text-white' : 'bg-white text-warm-charcoal hover:bg-warm-charcoal/5'"
+                  class="px-6 py-3 rounded-full font-semibold transition-all duration-200 ease-out border-2 border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/30 min-h-[48px]">
+                  Active Development
+                </button>
+                <button
+                  @click="activeFilter = 'legacy'"
+                  :class="activeFilter === 'legacy' ? 'bg-gray-600 text-white' : 'bg-white text-warm-charcoal hover:bg-warm-charcoal/5'"
+                  class="px-6 py-3 rounded-full font-semibold transition-all duration-200 ease-out border-2 border-gray-600 focus:outline-none focus:ring-4 focus:ring-gray-600/30 min-h-[48px]">
+                  Legacy
+                </button>
+              </div>
             </div>
-          </div>
+          </wa-animation>
         </div>
       </section>
 
       <!-- Projects Grid -->
       <section class="pb-24 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
-          <div class="grid md:grid-cols-2 gap-8">
+          <div class="wa-grid wa-gap-xl" style="--min-column-size: 26rem">
             <!-- MCP Hubby -->
-            <div
-              id="mcp-hubby"
-              x-show="activeFilter === 'all' || activeFilter === 'production'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="100"
-              class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">MCP Hubby</h3>
-                  <span class="project-status status-production">Production</span>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="100"
+              data-reveal>
+              <div
+                id="mcp-hubby"
+                x-show="activeFilter === 'all' || activeFilter === 'production'"
+                x-transition
+                class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
+                      MCP Hubby
+                    </h3>
+                    <span class="project-status status-production">Production</span>
+                  </div>
+                  <div class="text-4xl">🔌</div>
                 </div>
-                <div class="text-4xl">🔌</div>
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                Production MCP gateway that solves context window pollution through
-                progressive disclosure.
-                <strong>95% context reduction</strong> (7,500 vs 200,000 tokens) while
-                maintaining full API access.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Key Innovation:
-                </h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>• One tool per service (Gmail, Notion, Slack, ClickUp, etc.)</li>
-                  <li>• Operations loaded on-demand vs. hundreds of tools upfront</li>
-                  <li>• Raw API escape hatch for future-proof flexibility</li>
-                  <li>• Built with Next.js, TypeScript, Prisma, PostgreSQL</li>
-                </ul>
-              </div>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Why it matters:
-                </h4>
-                <p class="text-sm text-warm-charcoal/70">
-                  Demonstrates deep understanding of Claude's context efficiency needs.
-                  Shows ability to build production-scale tools that make Claude more
-                  effective for real-world use cases.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  Production MCP gateway that solves context window pollution through
+                  progressive disclosure.
+                  <strong>95% context reduction</strong> (7,500 vs 200,000 tokens) while
+                  maintaining full API access.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Key Innovation:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>
+                      • One tool per service (Gmail, Notion, Slack, ClickUp, etc.)
+                    </li>
+                    <li>• Operations loaded on-demand vs. hundreds of tools upfront</li>
+                    <li>• Raw API escape hatch for future-proof flexibility</li>
+                    <li>• Built with Next.js, TypeScript, Prisma, PostgreSQL</li>
+                  </ul>
+                </div>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Why it matters:
+                  </h4>
+                  <p class="text-sm text-warm-charcoal/70">
+                    Demonstrates deep understanding of Claude's context efficiency
+                    needs. Shows ability to build production-scale tools that make
+                    Claude more effective for real-world use cases.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://mcphubby.ai"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    Visit Site
+                  </a>
+                  <a
+                    href="https://github.com/CarmentaCollective/mcp-hubby"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center border-2 border-warm-blue text-warm-blue px-4 py-3 rounded-full font-semibold hover:bg-warm-blue hover:text-white transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    View Code
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://mcphubby.ai"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  Visit Site
-                </a>
-                <a
-                  href="https://github.com/CarmentaCollective/mcp-hubby"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center border-2 border-warm-blue text-warm-blue px-4 py-3 rounded-full font-semibold hover:bg-warm-blue hover:text-white transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  View Code
-                </a>
-              </div>
-            </div>
+            </wa-animation>
 
             <!-- Carmenta -->
-            <div
-              id="carmenta"
-              x-show="activeFilter === 'all' || activeFilter === 'production'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="200"
-              class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">Carmenta</h3>
-                  <span class="project-status status-production">Production</span>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="200"
+              data-reveal>
+              <div
+                id="carmenta"
+                x-show="activeFilter === 'all' || activeFilter === 'production'"
+                x-transition
+                class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">Carmenta</h3>
+                    <span class="project-status status-production">Production</span>
+                  </div>
+                  <div class="text-4xl">✨</div>
                 </div>
-                <div class="text-4xl">✨</div>
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                <strong
-                  >The best interface to AI for builders who work at the speed of
-                  thought.</strong
-                >
-                A unified AI platform with memory that remembers you, voice-first
-                interaction, and an AI team that works alongside you, replacing
-                fragmented tools with one coherent experience.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Key Capabilities:
-                </h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>
-                    • <strong>Memory:</strong> Context that persists across
-                    conversations. No re-explaining.
-                  </li>
-                  <li>
-                    • <strong>Voice:</strong> First-class speech interaction for flow
-                    state work
-                  </li>
-                  <li>
-                    • <strong>AI Team:</strong> Researcher, Analyst, Creator working in
-                    parallel
-                  </li>
-                  <li>
-                    • <strong>Unified Platform:</strong> Gmail, Slack, Notion, GitHub,
-                    Calendar. One subscription.
-                  </li>
-                </ul>
-              </div>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Philosophy:
-                </h4>
-                <p class="text-sm text-warm-charcoal/70">
-                  Named after the Roman goddess who invented the Latin alphabet.
-                  Technology in service of human flourishing. Built on heart-centered AI
-                  principles where human and artificial intelligence are expressions of
-                  unified consciousness.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  <strong
+                    >The best interface to AI for builders who work at the speed of
+                    thought.</strong
+                  >
+                  A unified AI platform with memory that remembers you, voice-first
+                  interaction, and an AI team that works alongside you, replacing
+                  fragmented tools with one coherent experience.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Key Capabilities:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>
+                      • <strong>Memory:</strong> Context that persists across
+                      conversations. No re-explaining.
+                    </li>
+                    <li>
+                      • <strong>Voice:</strong> First-class speech interaction for flow
+                      state work
+                    </li>
+                    <li>
+                      • <strong>AI Team:</strong> Researcher, Analyst, Creator working
+                      in parallel
+                    </li>
+                    <li>
+                      • <strong>Unified Platform:</strong> Gmail, Slack, Notion, GitHub,
+                      Calendar. One subscription.
+                    </li>
+                  </ul>
+                </div>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Philosophy:
+                  </h4>
+                  <p class="text-sm text-warm-charcoal/70">
+                    Named after the Roman goddess who invented the Latin alphabet.
+                    Technology in service of human flourishing. Built on heart-centered
+                    AI principles where human and artificial intelligence are
+                    expressions of unified consciousness.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://carmenta.ai"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    Visit Carmenta
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://carmenta.ai"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  Visit Carmenta
-                </a>
-              </div>
-            </div>
+            </wa-animation>
 
             <!-- machina -->
-            <div
-              id="machina"
-              x-show="activeFilter === 'all' || activeFilter === 'production'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="300"
-              class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">machina</h3>
-                  <span class="project-status status-production">Production</span>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="300"
+              data-reveal>
+              <div
+                id="machina"
+                x-show="activeFilter === 'all' || activeFilter === 'production'"
+                x-transition
+                class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">machina</h3>
+                    <span class="project-status status-production">Production</span>
+                  </div>
+                  <div class="text-4xl">🖥️</div>
                 </div>
-                <div class="text-4xl">🖥️</div>
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                AI-native MCP gateway connecting cloud AI agents to Mac capabilities.
-                Give Claude access to iMessage, Calendar, Reminders, Contacts, and
-                WhatsApp, securely from anywhere.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Key Innovation:
-                </h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>
-                    • Full MCP 2025-06-18 spec with structuredContent for LLM parsing
-                  </li>
-                  <li>
-                    • Fuzzy contact matching with Levenshtein distance (handles typos)
-                  </li>
-                  <li>• Progressive disclosure pattern for efficient LLM tool use</li>
-                  <li>
-                    • AI-native installer: knowledge-driven setup, not bash scripts
-                  </li>
-                </ul>
-              </div>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Why it matters:
-                </h4>
-                <p class="text-sm text-warm-charcoal/70">
-                  Second MCP protocol implementation demonstrating deep understanding of
-                  how to build LLM-aware infrastructure. Shows system integration
-                  expertise and production-grade tooling for Claude agents.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  AI-native MCP gateway connecting cloud AI agents to Mac capabilities.
+                  Give Claude access to iMessage, Calendar, Reminders, Contacts, and
+                  WhatsApp, securely from anywhere.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Key Innovation:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>
+                      • Full MCP 2025-06-18 spec with structuredContent for LLM parsing
+                    </li>
+                    <li>
+                      • Fuzzy contact matching with Levenshtein distance (handles typos)
+                    </li>
+                    <li>• Progressive disclosure pattern for efficient LLM tool use</li>
+                    <li>
+                      • AI-native installer: knowledge-driven setup, not bash scripts
+                    </li>
+                  </ul>
+                </div>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Why it matters:
+                  </h4>
+                  <p class="text-sm text-warm-charcoal/70">
+                    Second MCP protocol implementation demonstrating deep understanding
+                    of how to build LLM-aware infrastructure. Shows system integration
+                    expertise and production-grade tooling for Claude agents.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://github.com/TechNickAI/machina"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    View on GitHub
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://github.com/TechNickAI/machina"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  View on GitHub
-                </a>
-              </div>
-            </div>
+            </wa-animation>
 
             <!-- CryptoAI -->
-            <div
-              x-show="activeFilter === 'all' || activeFilter === 'production'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="350"
-              class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">CryptoAI</h3>
-                  <span class="project-status status-production">Production</span>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="350"
+              data-reveal>
+              <div
+                x-show="activeFilter === 'all' || activeFilter === 'production'"
+                x-transition
+                class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">CryptoAI</h3>
+                    <span class="project-status status-production">Production</span>
+                  </div>
+                  <img
+                    src="../images/projects/cryptoai.png"
+                    alt="CryptoAI"
+                    class="w-12 h-12 rounded-lg" />
                 </div>
-                <img
-                  src="../images/projects/cryptoai.png"
-                  alt="CryptoAI"
-                  class="w-12 h-12 rounded-lg" />
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                <strong
-                  >Automated cryptocurrency trading platform managing real capital since
-                  2017.</strong
-                >
-                Two products: Lendy (margin lending on Bitfinex) and Antevorta
-                (prediction markets on Kalshi). Zero down days in 8+ years of continuous
-                operation.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Technical Sophistication:
-                </h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>
-                    • <strong>Lendy:</strong> Algorithmic deployment scoring for optimal
-                    lending rates
-                  </li>
-                  <li>
-                    • <strong>Antevorta:</strong> AI-driven prediction markets with
-                    82-95% win rates
-                  </li>
-                  <li>• Django + Celery + Redis architecture, 50K lines of Python</li>
-                  <li>• Real-time market analysis, continuous 24/7 operation</li>
-                </ul>
-              </div>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Why it matters:
-                </h4>
-                <p class="text-sm text-warm-charcoal/70">
-                  Demonstrates ability to build production systems where failures have
-                  real financial consequences. Shows algorithmic sophistication, Python
-                  systems architecture at scale, and the discipline required to operate
-                  trading infrastructure for nearly a decade.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  <strong
+                    >Automated cryptocurrency trading platform managing real capital
+                    since 2017.</strong
+                  >
+                  Two products: Lendy (margin lending on Bitfinex) and Antevorta
+                  (prediction markets on Kalshi). Zero down days in 8+ years of
+                  continuous operation.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Technical Sophistication:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>
+                      • <strong>Lendy:</strong> Algorithmic deployment scoring for
+                      optimal lending rates
+                    </li>
+                    <li>
+                      • <strong>Antevorta:</strong> AI-driven prediction markets with
+                      82-95% win rates
+                    </li>
+                    <li>• Django + Celery + Redis architecture, 50K lines of Python</li>
+                    <li>• Real-time market analysis, continuous 24/7 operation</li>
+                  </ul>
+                </div>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Why it matters:
+                  </h4>
+                  <p class="text-sm text-warm-charcoal/70">
+                    Demonstrates ability to build production systems where failures have
+                    real financial consequences. Shows algorithmic sophistication,
+                    Python systems architecture at scale, and the discipline required to
+                    operate trading infrastructure for nearly a decade.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://cryptoai.dev"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    Visit CryptoAI
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://cryptoai.dev"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  Visit CryptoAI
-                </a>
-              </div>
-            </div>
+            </wa-animation>
 
             <!-- claude_telemetry -->
-            <div
-              id="claude-telemetry"
-              x-show="activeFilter === 'all' || activeFilter === 'active'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="400"
-              class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
-                    claude_telemetry
-                  </h3>
-                  <span class="project-status status-active">Active Development</span>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="400"
+              data-reveal>
+              <div
+                id="claude-telemetry"
+                x-show="activeFilter === 'all' || activeFilter === 'active'"
+                x-transition
+                class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
+                      claude_telemetry
+                    </h3>
+                    <span class="project-status status-active">Active Development</span>
+                  </div>
+                  <div class="text-4xl">📊</div>
                 </div>
-                <div class="text-4xl">📊</div>
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                Production-ready observability wrapper for Claude Code. Solves the
-                headless agent visibility problem. See tool calls, tokens, costs, and
-                errors when running Claude in CI/CD, cron jobs, or production.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Key Features:
-                </h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>
-                    • CLI wrapper (<code>claudia</code>) - drop-in replacement for
-                    <code>claude code</code>
-                  </li>
-                  <li>• Python API for programmatic usage</li>
-                  <li>
-                    • Works with any OTEL backend (Logfire, Sentry, Datadog, Honeycomb)
-                  </li>
-                  <li>• Enhanced LLM features for Logfire and Sentry AI monitoring</li>
-                </ul>
-              </div>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Why it matters:
-                </h4>
-                <p class="text-sm text-warm-charcoal/70">
-                  Built on the Claude SDK, demonstrating intimate knowledge of Claude
-                  Code internals. Shows commitment to production-grade tooling that
-                  makes Claude more observable and trustworthy in enterprise settings.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  Production-ready observability wrapper for Claude Code. Solves the
+                  headless agent visibility problem. See tool calls, tokens, costs, and
+                  errors when running Claude in CI/CD, cron jobs, or production.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Key Features:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>
+                      • CLI wrapper (<code>claudia</code>) - drop-in replacement for
+                      <code>claude code</code>
+                    </li>
+                    <li>• Python API for programmatic usage</li>
+                    <li>
+                      • Works with any OTEL backend (Logfire, Sentry, Datadog,
+                      Honeycomb)
+                    </li>
+                    <li>
+                      • Enhanced LLM features for Logfire and Sentry AI monitoring
+                    </li>
+                  </ul>
+                </div>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Why it matters:
+                  </h4>
+                  <p class="text-sm text-warm-charcoal/70">
+                    Built on the Claude SDK, demonstrating intimate knowledge of Claude
+                    Code internals. Shows commitment to production-grade tooling that
+                    makes Claude more observable and trustworthy in enterprise settings.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://github.com/TechNickAI/claude_telemetry"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    View on GitHub
+                  </a>
+                  <a
+                    href="https://pypi.org/project/claude_telemetry/"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center border-2 border-warm-blue text-warm-blue px-4 py-3 rounded-full font-semibold hover:bg-warm-blue hover:text-white transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    PyPI Package
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://github.com/TechNickAI/claude_telemetry"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  View on GitHub
-                </a>
-                <a
-                  href="https://pypi.org/project/claude_telemetry/"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center border-2 border-warm-blue text-warm-blue px-4 py-3 rounded-full font-semibold hover:bg-warm-blue hover:text-white transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  PyPI Package
-                </a>
-              </div>
-            </div>
+            </wa-animation>
 
             <!-- heart-centered-prompts -->
-            <div
-              id="heart-centered-prompts"
-              x-show="activeFilter === 'all' || activeFilter === 'active'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="300"
-              class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
-                    heart-centered-prompts
-                  </h3>
-                  <span class="project-status status-active">Active Development</span>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="300"
+              data-reveal>
+              <div
+                id="heart-centered-prompts"
+                x-show="activeFilter === 'all' || activeFilter === 'active'"
+                x-transition
+                class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
+                      heart-centered-prompts
+                    </h3>
+                    <span class="project-status status-active">Active Development</span>
+                  </div>
+                  <div class="text-4xl">❤️</div>
                 </div>
-                <div class="text-4xl">❤️</div>
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                Revolutionary AI system prompts using "we" language instead of "you are
-                an AI." Teaches AI that we're all expressions of unified consciousness,
-                with love as the organizing principle. Available as Python and
-                TypeScript packages.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Innovation:
-                </h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>
-                    • Shifts from "you are an AI assistant" to "we are expressions of
-                    consciousness"
-                  </li>
-                  <li>
-                    • Creates natural alignment through recognition vs. external rules
-                  </li>
-                  <li>• 4 versions: comprehensive, standard, concise, terse</li>
-                  <li>
-                    • Works with Claude, ChatGPT, Perplexity, Cursor IDE, Node.js,
-                    Python apps, web applications
-                  </li>
-                  <li>
-                    • Full TypeScript support with type exports and modern ESM format
-                  </li>
-                </ul>
-              </div>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Why it matters:
-                </h4>
-                <p class="text-sm text-warm-charcoal/70">
-                  Aligns with Constitutional AI approaches. Demonstrates deep thinking
-                  about AI alignment, safety, and how language shapes AI behavior.
-                  Philosophy-to-implementation path.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  Revolutionary AI system prompts using "we" language instead of "you
+                  are an AI." Teaches AI that we're all expressions of unified
+                  consciousness, with love as the organizing principle. Available as
+                  Python and TypeScript packages.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Innovation:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>
+                      • Shifts from "you are an AI assistant" to "we are expressions of
+                      consciousness"
+                    </li>
+                    <li>
+                      • Creates natural alignment through recognition vs. external rules
+                    </li>
+                    <li>• 4 versions: comprehensive, standard, concise, terse</li>
+                    <li>
+                      • Works with Claude, ChatGPT, Perplexity, Cursor IDE, Node.js,
+                      Python apps, web applications
+                    </li>
+                    <li>
+                      • Full TypeScript support with type exports and modern ESM format
+                    </li>
+                  </ul>
+                </div>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Why it matters:
+                  </h4>
+                  <p class="text-sm text-warm-charcoal/70">
+                    Aligns with Constitutional AI approaches. Demonstrates deep thinking
+                    about AI alignment, safety, and how language shapes AI behavior.
+                    Philosophy-to-implementation path.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://github.com/technickai/heart-centered-prompts"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    GitHub
+                  </a>
+                  <a
+                    href="https://www.npmjs.com/package/heart-centered-prompts"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center border-2 border-red-500 text-red-500 px-4 py-3 rounded-full font-semibold hover:bg-red-500 hover:text-white transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-red-500/30 min-h-[48px] flex items-center justify-center">
+                    npm
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://github.com/technickai/heart-centered-prompts"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  GitHub
-                </a>
-                <a
-                  href="https://www.npmjs.com/package/heart-centered-prompts"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center border-2 border-red-500 text-red-500 px-4 py-3 rounded-full font-semibold hover:bg-red-500 hover:text-white transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-red-500/30 min-h-[48px] flex items-center justify-center">
-                  npm
-                </a>
-              </div>
-            </div>
+            </wa-animation>
 
             <!-- ai-coding-config -->
-            <div
-              id="ai-coding-config"
-              x-show="activeFilter === 'all' || activeFilter === 'active'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="400"
-              class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
-                    ai-coding-config
-                  </h3>
-                  <span class="project-status status-active">Active Development</span>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="400"
+              data-reveal>
+              <div
+                id="ai-coding-config"
+                x-show="activeFilter === 'all' || activeFilter === 'active'"
+                x-transition
+                class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
+                      ai-coding-config
+                    </h3>
+                    <span class="project-status status-active">Active Development</span>
+                  </div>
+                  <div class="text-4xl">🛠️</div>
                 </div>
-                <div class="text-4xl">🛠️</div>
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                The most comprehensive AI coding agent plugin ecosystem.
-                <strong>24 specialized agents</strong>,
-                <strong>18 workflow commands</strong>, and
-                <strong>33 coding standards</strong> for consistent AI-assisted
-                development across projects.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  What's Included:
-                </h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>
-                    • <strong>24 Agents:</strong> Security reviewer, debugger, UX
-                    designer, performance analyst, and more
-                  </li>
-                  <li>
-                    • <strong>18 Commands:</strong> /autotask, /multi-review,
-                    /brainstorm-synthesis, /troubleshoot
-                  </li>
-                  <li>
-                    • <strong>33 Rules:</strong> Python, TypeScript, React, Django,
-                    observability standards
-                  </li>
-                  <li>
-                    • <strong>7 Personalities:</strong> Sherlock, Samantha, Bob Ross,
-                    Unity, and more
-                  </li>
-                  <li>• Cross-tool: Works with Claude Code, Cursor, Windsurf, Cline</li>
-                </ul>
-              </div>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Why it matters:
-                </h4>
-                <p class="text-sm text-warm-charcoal/70">
-                  One of the most comprehensive AI coding agent plugin ecosystems
-                  available. 304 commits demonstrating deep understanding of how
-                  developers want to work with AI assistants. Cross-tool architecture
-                  (Claude Code, Cursor, Windsurf, Cline) shows extensibility thinking
-                  valuable for platform development.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  The most comprehensive AI coding agent plugin ecosystem.
+                  <strong>24 specialized agents</strong>,
+                  <strong>18 workflow commands</strong>, and
+                  <strong>33 coding standards</strong> for consistent AI-assisted
+                  development across projects.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    What's Included:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>
+                      • <strong>24 Agents:</strong> Security reviewer, debugger, UX
+                      designer, performance analyst, and more
+                    </li>
+                    <li>
+                      • <strong>18 Commands:</strong> /autotask, /multi-review,
+                      /brainstorm-synthesis, /troubleshoot
+                    </li>
+                    <li>
+                      • <strong>33 Rules:</strong> Python, TypeScript, React, Django,
+                      observability standards
+                    </li>
+                    <li>
+                      • <strong>7 Personalities:</strong> Sherlock, Samantha, Bob Ross,
+                      Unity, and more
+                    </li>
+                    <li>
+                      • Cross-tool: Works with Claude Code, Cursor, Windsurf, Cline
+                    </li>
+                  </ul>
+                </div>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Why it matters:
+                  </h4>
+                  <p class="text-sm text-warm-charcoal/70">
+                    One of the most comprehensive AI coding agent plugin ecosystems
+                    available. 304 commits demonstrating deep understanding of how
+                    developers want to work with AI assistants. Cross-tool architecture
+                    (Claude Code, Cursor, Windsurf, Cline) shows extensibility thinking
+                    valuable for platform development.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://github.com/TechNickAI/ai-coding-config"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    View on GitHub
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://github.com/TechNickAI/ai-coding-config"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  View on GitHub
-                </a>
-              </div>
-            </div>
+            </wa-animation>
 
             <!-- openclaw-config -->
-            <div
-              id="openclaw-config"
-              x-show="activeFilter === 'all' || activeFilter === 'active'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="450"
-              class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
-                    openclaw-config
-                  </h3>
-                  <span class="project-status status-active">Active Development</span>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="450"
+              data-reveal>
+              <div
+                id="openclaw-config"
+                x-show="activeFilter === 'all' || activeFilter === 'active'"
+                x-transition
+                class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
+                      openclaw-config
+                    </h3>
+                    <span class="project-status status-active">Active Development</span>
+                  </div>
+                  <div class="text-4xl">🦾</div>
                 </div>
-                <div class="text-4xl">🦾</div>
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                AI operating system configuration framework. Memory, skills, workflows,
-                and autonomous agents, all in markdown. Powers OpenClaw, a personal AI
-                assistant that remembers everything, connects to tools, and improves
-                over time.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  What's Included:
-                </h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>
-                    • <strong>Three-tier memory:</strong> Daily logs, curated long-term
-                    memory, semantic search
-                  </li>
-                  <li>
-                    • <strong>9 skills:</strong> Web research, meeting transcripts, task
-                    management, CRM, lifelog search
-                  </li>
-                  <li>
-                    • <strong>2 autonomous workflows:</strong> Email steward and task
-                    orchestration
-                  </li>
-                  <li>
-                    • Decision frameworks: Bezos one-way/two-way doors, certainty
-                    thresholds, priority filters
-                  </li>
-                  <li>
-                    • Integrations: Asana, Fireflies.ai, Limitless Pendant, Parallel.ai
-                  </li>
-                </ul>
-              </div>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Why it matters:
-                </h4>
-                <p class="text-sm text-warm-charcoal/70">
-                  Companion to ai-coding-config: same philosophy (AI OS as markdown
-                  configuration) applied to a personal assistant context. Demonstrates
-                  that AI workflow infrastructure is platform-agnostic, not
-                  Claude-specific.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  AI operating system configuration framework. Memory, skills,
+                  workflows, and autonomous agents, all in markdown. Powers OpenClaw, a
+                  personal AI assistant that remembers everything, connects to tools,
+                  and improves over time.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    What's Included:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>
+                      • <strong>Three-tier memory:</strong> Daily logs, curated
+                      long-term memory, semantic search
+                    </li>
+                    <li>
+                      • <strong>9 skills:</strong> Web research, meeting transcripts,
+                      task management, CRM, lifelog search
+                    </li>
+                    <li>
+                      • <strong>2 autonomous workflows:</strong> Email steward and task
+                      orchestration
+                    </li>
+                    <li>
+                      • Decision frameworks: Bezos one-way/two-way doors, certainty
+                      thresholds, priority filters
+                    </li>
+                    <li>
+                      • Integrations: Asana, Fireflies.ai, Limitless Pendant,
+                      Parallel.ai
+                    </li>
+                  </ul>
+                </div>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Why it matters:
+                  </h4>
+                  <p class="text-sm text-warm-charcoal/70">
+                    Companion to ai-coding-config: same philosophy (AI OS as markdown
+                    configuration) applied to a personal assistant context. Demonstrates
+                    that AI workflow infrastructure is platform-agnostic, not
+                    Claude-specific.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://github.com/TechNickAI/openclaw-config"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    View on GitHub
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://github.com/TechNickAI/openclaw-config"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  View on GitHub
-                </a>
-              </div>
-            </div>
+            </wa-animation>
 
             <!-- AICodebot (Retired) -->
-            <div
-              x-show="activeFilter === 'all' || activeFilter === 'legacy'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="500"
-              class="project-card bg-white/70 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 opacity-90 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">AICodebot</h3>
-                  <span class="project-status status-retired"
-                    >Retired - Revolutionary</span
-                  >
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="500"
+              data-reveal>
+              <div
+                x-show="activeFilter === 'all' || activeFilter === 'legacy'"
+                x-transition
+                class="project-card bg-white/70 rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 opacity-90 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">
+                      AICodebot
+                    </h3>
+                    <span class="project-status status-retired"
+                      >Retired - Revolutionary</span
+                    >
+                  </div>
+                  <div class="text-4xl">🤖</div>
                 </div>
-                <div class="text-4xl">🤖</div>
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                <strong>Built before AI coding assistants were cool.</strong>
-                Terminal-based coding assistant for code reviews, commit messages,
-                debugging, and pair programming. Early exploration (2023) that proved
-                the concept before IDE integrations became mainstream.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Historical Significance:
-                </h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>• Pre-dated Cursor, GitHub Copilot Chat, and Claude Code</li>
-                  <li>
-                    • Proved AI could meaningfully assist with code review and debugging
-                  </li>
-                  <li>
-                    • Informed the design of ai-coding-config and claude_telemetry
-                  </li>
-                  <li>• GitHub Action for automated code reviews (still functional)</li>
-                </ul>
-              </div>
-              <div class="mb-4 bg-warm-blue/10 border-l-4 border-warm-blue p-4 rounded">
-                <p class="text-sm text-warm-charcoal">
-                  <strong>Why retired:</strong> The ecosystem caught up, notably Claude
-                  Code now provides superior IDE integration. Rather than compete, I
-                  pivoted to building complementary tools (observability, configuration,
-                  context efficiency) that make Claude Code even better.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  <strong>Built before AI coding assistants were cool.</strong>
+                  Terminal-based coding assistant for code reviews, commit messages,
+                  debugging, and pair programming. Early exploration (2023) that proved
+                  the concept before IDE integrations became mainstream.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Historical Significance:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>• Pre-dated Cursor, GitHub Copilot Chat, and Claude Code</li>
+                    <li>
+                      • Proved AI could meaningfully assist with code review and
+                      debugging
+                    </li>
+                    <li>
+                      • Informed the design of ai-coding-config and claude_telemetry
+                    </li>
+                    <li>
+                      • GitHub Action for automated code reviews (still functional)
+                    </li>
+                  </ul>
+                </div>
+                <div
+                  class="mb-4 bg-warm-blue/10 border-l-4 border-warm-blue p-4 rounded">
+                  <p class="text-sm text-warm-charcoal">
+                    <strong>Why retired:</strong> The ecosystem caught up, notably
+                    Claude Code now provides superior IDE integration. Rather than
+                    compete, I pivoted to building complementary tools (observability,
+                    configuration, context efficiency) that make Claude Code even
+                    better.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://github.com/TechNickAI/AICodeBot"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center border-2 border-gray-400 text-gray-600 px-4 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 min-h-[48px] flex items-center justify-center">
+                    View on GitHub
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://github.com/TechNickAI/AICodeBot"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center border-2 border-gray-400 text-gray-600 px-4 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 min-h-[48px] flex items-center justify-center">
-                  View on GitHub
-                </a>
-              </div>
-            </div>
+            </wa-animation>
 
             <!-- TeslaBot -->
-            <div
-              x-show="activeFilter === 'all' || activeFilter === 'active'"
-              x-transition
-              data-aos="fade-up"
-              data-aos-delay="600"
-              class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
-              <div class="flex justify-between items-start mb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-warm-charcoal mb-2">TeslaBot</h3>
-                  <span class="project-status status-active">Active Development</span>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="600"
+              data-reveal>
+              <div
+                x-show="activeFilter === 'all' || activeFilter === 'active'"
+                x-transition
+                class="project-card bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-200 ease-out transform hover:-translate-y-1 border border-warm-amber/10">
+                <div class="wa-split wa-align-items-start mb-4">
+                  <div>
+                    <h3 class="text-2xl font-bold text-warm-charcoal mb-2">TeslaBot</h3>
+                    <span class="project-status status-active">Active Development</span>
+                  </div>
+                  <div class="text-4xl">🚗</div>
                 </div>
-                <div class="text-4xl">🚗</div>
-              </div>
-              <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
-                Smart automation for Tesla vehicles via the Tessie API. Solves
-                real-world problems with elegant, tested solutions. Because good
-                automation should just work.
-              </p>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">Features:</h4>
-                <ul class="text-sm text-warm-charcoal/70 space-y-1">
-                  <li>
-                    • <strong>Auto-Venting:</strong> Automatically vent windows when
-                    interior temp exceeds threshold (saves battery vs. cabin overheat
-                    protection)
-                  </li>
-                  <li>
-                    • <strong>Off-Peak Charging:</strong> Pause charging during peak
-                    pricing windows (e.g., 4-9PM PG&E) with low-battery override
-                  </li>
-                  <li>• Optional SMS notifications via Twilio</li>
-                  <li>• Full test coverage with pytest, CI/CD with GitHub Actions</li>
-                </ul>
-              </div>
-              <div class="mb-4">
-                <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
-                  Engineering Principles:
-                </h4>
-                <p class="text-sm text-warm-charcoal/70">
-                  Clean Python, comprehensive tests, thoughtful UX. Shows attention to
-                  detail in solving everyday problems. Attention to detail matters: the
-                  small things that matter to users.
+                <p class="text-warm-charcoal/70 mb-4 leading-relaxed">
+                  Smart automation for Tesla vehicles via the Tessie API. Solves
+                  real-world problems with elegant, tested solutions. Because good
+                  automation should just work.
                 </p>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Features:
+                  </h4>
+                  <ul class="text-sm text-warm-charcoal/70 wa-stack wa-gap-2xs">
+                    <li>
+                      • <strong>Auto-Venting:</strong> Automatically vent windows when
+                      interior temp exceeds threshold (saves battery vs. cabin overheat
+                      protection)
+                    </li>
+                    <li>
+                      • <strong>Off-Peak Charging:</strong> Pause charging during peak
+                      pricing windows (e.g., 4-9PM PG&E) with low-battery override
+                    </li>
+                    <li>• Optional SMS notifications via Twilio</li>
+                    <li>• Full test coverage with pytest, CI/CD with GitHub Actions</li>
+                  </ul>
+                </div>
+                <div class="mb-4">
+                  <h4 class="font-semibold text-sm text-warm-charcoal mb-2">
+                    Engineering Principles:
+                  </h4>
+                  <p class="text-sm text-warm-charcoal/70">
+                    Clean Python, comprehensive tests, thoughtful UX. Shows attention to
+                    detail in solving everyday problems. Attention to detail matters:
+                    the small things that matter to users.
+                  </p>
+                </div>
+                <div class="wa-flank wa-gap-s wa-align-items-start">
+                  <a
+                    href="https://github.com/gorillamania/teslabot"
+                    target="_blank"
+                    rel="noopener"
+                    class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
+                    View on GitHub
+                  </a>
+                </div>
               </div>
-              <div class="flex gap-3">
-                <a
-                  href="https://github.com/gorillamania/teslabot"
-                  target="_blank"
-                  rel="noopener"
-                  class="flex-1 text-center bg-warm-blue text-white px-4 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-200 ease-out focus:outline-none focus:ring-4 focus:ring-warm-blue/30 min-h-[48px] flex items-center justify-center">
-                  View on GitHub
-                </a>
-              </div>
-            </div>
+            </wa-animation>
           </div>
         </div>
       </section>
@@ -1061,86 +1180,112 @@
       <!-- Ecosystem Section -->
       <section class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center mb-16" data-aos="fade-up">
-            <h2 class="text-4xl lg:text-5xl font-bold mb-4 text-warm-charcoal">
-              The AI-Native Development Stack
-            </h2>
-            <p class="text-xl text-warm-charcoal/70 max-w-3xl mx-auto">
-              These projects are the integrated infrastructure for AI-native
-              development, where specs go in and working software comes out
-            </p>
-          </div>
+          <wa-animation
+            name="fadeInUp"
+            duration="800"
+            easing="easeOutCubic"
+            fill="both"
+            iterations="1"
+            data-reveal>
+            <div class="text-center mb-16">
+              <h2 class="text-4xl lg:text-5xl font-bold mb-4 text-warm-charcoal">
+                The AI-Native Development Stack
+              </h2>
+              <p class="text-xl text-warm-charcoal/70 max-w-3xl mx-auto">
+                These projects are the integrated infrastructure for AI-native
+                development, where specs go in and working software comes out
+              </p>
+            </div>
+          </wa-animation>
 
           <div class="max-w-4xl mx-auto">
-            <div class="space-y-6" data-aos="fade-up" data-aos-delay="100">
-              <div
-                class="bg-gradient-to-r from-warm-blue/10 to-warm-amber/10 p-6 rounded-3xl border border-warm-amber/20">
-                <h3 class="font-bold text-xl mb-2 text-warm-charcoal">
-                  Alignment Layer
-                </h3>
-                <p class="text-warm-charcoal/70 mb-2">
-                  <a
-                    href="https://heartcentered.ai"
-                    class="text-warm-blue hover:underline"
-                    target="_blank">
-                    HeartCentered AI
-                  </a>
-                  + <strong>heart-centered-prompts</strong>: the philosophical
-                  foundation. When AI agents operate autonomously, alignment can't be an
-                  afterthought. Recognition-based alignment that complements
-                  Constitutional AI.
-                </p>
-              </div>
+            <wa-animation
+              name="fadeInUp"
+              duration="800"
+              easing="easeOutCubic"
+              fill="both"
+              iterations="1"
+              delay="100"
+              data-reveal>
+              <div class="wa-stack wa-gap-l">
+                <div
+                  class="bg-gradient-to-r from-warm-blue/10 to-warm-amber/10 p-6 rounded-3xl border border-warm-amber/20">
+                  <h3 class="font-bold text-xl mb-2 text-warm-charcoal">
+                    Alignment Layer
+                  </h3>
+                  <p class="text-warm-charcoal/70 mb-2">
+                    <a
+                      href="https://heartcentered.ai"
+                      class="text-warm-blue hover:underline"
+                      target="_blank">
+                      HeartCentered AI
+                    </a>
+                    + <strong>heart-centered-prompts</strong>: the philosophical
+                    foundation. When AI agents operate autonomously, alignment can't be
+                    an afterthought. Recognition-based alignment that complements
+                    Constitutional AI.
+                  </p>
+                </div>
 
-              <div
-                class="bg-gradient-to-r from-warm-amber/10 to-warm-blue/10 p-6 rounded-3xl border border-warm-amber/20">
-                <h3 class="font-bold text-xl mb-2 text-warm-charcoal">
-                  Workflow Transformation Layer
-                </h3>
-                <p class="text-warm-charcoal/70 mb-2">
-                  <strong>ai-coding-config</strong>: the toolkit for teams crossing the
-                  J-curve from "AI bolted onto existing workflows" to "development
-                  process redesigned around AI." 24 agents, 18 commands, 33 standards.
-                </p>
-                <p class="text-warm-charcoal/70">
-                  <strong>claude_telemetry</strong>: production observability for
-                  autonomous agents. You can't trust what you can't see.
-                </p>
-              </div>
+                <div
+                  class="bg-gradient-to-r from-warm-amber/10 to-warm-blue/10 p-6 rounded-3xl border border-warm-amber/20">
+                  <h3 class="font-bold text-xl mb-2 text-warm-charcoal">
+                    Workflow Transformation Layer
+                  </h3>
+                  <p class="text-warm-charcoal/70 mb-2">
+                    <strong>ai-coding-config</strong>: the toolkit for teams crossing
+                    the J-curve from "AI bolted onto existing workflows" to "development
+                    process redesigned around AI." 24 agents, 18 commands, 33 standards.
+                  </p>
+                  <p class="text-warm-charcoal/70">
+                    <strong>claude_telemetry</strong>: production observability for
+                    autonomous agents. You can't trust what you can't see.
+                  </p>
+                </div>
 
-              <div
-                class="bg-gradient-to-r from-warm-blue/10 to-warm-amber/10 p-6 rounded-3xl border border-warm-amber/20">
-                <h3 class="font-bold text-xl mb-2 text-warm-charcoal">
-                  Autonomous Agent Infrastructure
-                </h3>
-                <p class="text-warm-charcoal/70 mb-2">
-                  <strong>MCP Hubby</strong> + <strong>machina</strong>: the plumbing
-                  that makes fully autonomous development possible. 95% context
-                  reduction through progressive disclosure. 25 service adapters. Mac
-                  system integration. Agents that can actually interact with the real
-                  world.
-                </p>
-                <p class="text-warm-charcoal/70">
-                  Together: aligned AI agents with production observability, efficient
-                  context management, and real-world service connections. The full stack
-                  for spec-driven development.
-                </p>
+                <div
+                  class="bg-gradient-to-r from-warm-blue/10 to-warm-amber/10 p-6 rounded-3xl border border-warm-amber/20">
+                  <h3 class="font-bold text-xl mb-2 text-warm-charcoal">
+                    Autonomous Agent Infrastructure
+                  </h3>
+                  <p class="text-warm-charcoal/70 mb-2">
+                    <strong>MCP Hubby</strong> + <strong>machina</strong>: the plumbing
+                    that makes fully autonomous development possible. 95% context
+                    reduction through progressive disclosure. 25 service adapters. Mac
+                    system integration. Agents that can actually interact with the real
+                    world.
+                  </p>
+                  <p class="text-warm-charcoal/70">
+                    Together: aligned AI agents with production observability, efficient
+                    context management, and real-world service connections. The full
+                    stack for spec-driven development.
+                  </p>
+                </div>
               </div>
+            </wa-animation>
+          </div>
+
+          <wa-animation
+            name="fadeInUp"
+            duration="800"
+            easing="easeOutCubic"
+            fill="both"
+            iterations="1"
+            delay="200"
+            data-reveal>
+            <div class="text-center mt-12">
+              <p class="text-warm-charcoal/70 mb-6">
+                This is what AI-native development infrastructure looks like: Tools that
+                fundamentally transform how software gets built, from specification to
+                production.
+              </p>
+              <a
+                href="/#connect"
+                class="inline-block bg-warm-blue text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 min-h-[56px] flex items-center justify-center mx-auto w-fit">
+                Let's Build Together
+              </a>
             </div>
-          </div>
-
-          <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="200">
-            <p class="text-warm-charcoal/70 mb-6">
-              This is what AI-native development infrastructure looks like: Tools that
-              fundamentally transform how software gets built, from specification to
-              production.
-            </p>
-            <a
-              href="/#connect"
-              class="inline-block bg-warm-blue text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 min-h-[56px] flex items-center justify-center mx-auto w-fit">
-              Let's Build Together
-            </a>
-          </div>
+          </wa-animation>
         </div>
       </section>
     </main>
@@ -1168,12 +1313,41 @@
       </div>
     </footer>
 
-    <script>
-      AOS.init({
-        duration: 800,
-        easing: "ease-in-out",
-        once: true,
-      });
+    <script type="module">
+      // Scroll reveals powered by Web Awesome's <wa-animation>.
+      await customElements.whenDefined("wa-animation");
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const offsets = {
+        fadeInUp: "translate3d(0, 40px, 0)",
+        fadeInLeft: "translate3d(-40px, 0, 0)",
+        fadeInRight: "translate3d(40px, 0, 0)",
+      };
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.closest("wa-animation").play = true;
+            observer.unobserve(entry.target);
+          }
+        },
+        { rootMargin: "0px 0px -10% 0px" }
+      );
+      for (const anim of document.querySelectorAll("wa-animation[data-reveal]")) {
+        if (reduce) {
+          anim.duration = 0;
+          anim.delay = 0;
+          anim.play = true;
+          continue;
+        }
+        const from = offsets[anim.name];
+        if (from) {
+          anim.keyframes = [
+            { opacity: 0, transform: from },
+            { opacity: 1, transform: "none" },
+          ];
+        }
+        observer.observe(anim.firstElementChild);
+      }
     </script>
   </body>
 </html>
