@@ -1,11 +1,11 @@
 # TechNick.AI
 
-> Personal and professional site of Nick Sullivan - engineering leader, 3× founding engineer, and AI infrastructure builder in Austin, TX. 50,000 hours of craft, two successful exits, now building tools that make AI development actually work.
+> Personal site of Nick Sullivan: builder, Burner, and heart-centered technologist in Austin, TX. His story, what he loves, the projects closest to his heart, and (on separate pages) his career and open source work.
 
 ## Site Pages
 
-- [Home](index.html): Complete profile including story, philosophy, projects, values, and ways to connect
-- [Career](career/index.html): Engineering leadership experience, team-building track record, and career opportunities
+- [Home](index.html): Nick's story, what lights him up, heart-centered creations, beliefs, and how to say hi
+- [Career](career/index.html): Engineering leadership experience, team-building track record, and career history
 - [Code Forge](code-forge/index.html): Open source projects showcase with production-ready AI infrastructure tools
 - [AI Skills](ai-skills/index.html): Free library of reusable procedures that make an AI assistant handle recurring work consistently; installs into Claude or Hermes from a single pasted prompt
 
