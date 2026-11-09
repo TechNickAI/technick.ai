@@ -5,25 +5,6 @@ optimization.
 
 ## Production Systems (Live, Revenue-Generating)
 
-### Carmenta
-
-- **URL**: https://carmenta.ai
-- **Repo**: ../carmenta (private)
-- **Description**: Unified AI platform - the best interface to AI for builders who work
-  at the speed of thought
-- **Tech Stack**: Next.js 16, React 19.2, PostgreSQL, Drizzle ORM, Vercel AI SDK 6.0,
-  Redis, Temporal.io
-- **Key Features**:
-  - 7 frontier models with intelligent routing (Concierge system)
-  - 11 service integrations (Gmail, Slack, Notion, ClickUp, etc.)
-  - Resumable streaming architecture
-  - AI Team capability (specialized agents)
-  - Persistent memory across conversations
-- **Highlights for Applications**:
-  - Full AI product platform with evaluation framework (Braintrust)
-  - Multi-model orchestration expertise
-  - Production-grade architecture
-
 ### CryptoAI (PRIVATE - can reference but not link)
 
 - **URL**: cryptoai.dev
@@ -122,6 +103,13 @@ optimization.
   - Shows philosophical depth + execution ability
 
 ## Legacy (Historical Significance)
+
+### Carmenta
+
+- **Description**: Built a unified AI platform with persistent memory, multi-model
+  routing, voice interaction, and specialized AI agents
+- **Status**: Retired
+- **Tech Stack**: Next.js, React, PostgreSQL, Drizzle ORM, Vercel AI SDK
 
 ### AICodeBot
 
