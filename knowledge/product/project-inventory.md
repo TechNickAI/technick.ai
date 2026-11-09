@@ -24,24 +24,6 @@ optimization.
   - Multi-model orchestration expertise
   - Production-grade architecture
 
-### MCP Hubby
-
-- **URL**: https://mcphubby.ai
-- **Repo**: ../mcp-hubby (CarmentaCollective/mcp-hubby)
-- **Description**: Production MCP gateway achieving 95% context reduction through
-  progressive disclosure
-- **Tech Stack**: Next.js 15, TypeScript, PostgreSQL, Drizzle ORM
-- **Key Features**:
-  - 25 production-ready service adapters
-  - Progressive disclosure pattern (7.5K vs 200K tokens)
-  - Three-tier authentication (Clerk + Nango + custom tokens)
-  - Multi-account support with safety guarantees
-  - 713 commits, 262 TypeScript files, 87 test files
-- **Highlights for Applications**:
-  - **CRITICAL for Anthropic**: Implements their MCP protocol
-  - Shows deep understanding of LLM context efficiency
-  - Production-grade OAuth 2.0 implementation
-
 ### CryptoAI (PRIVATE - can reference but not link)
 
 - **URL**: cryptoai.dev
@@ -73,7 +55,7 @@ optimization.
   - MCP 2025-06-18 spec compliance with structuredContent
   - AI-native installer (knowledge-driven, not bash scripts)
 - **Highlights for Applications**:
-  - **CRITICAL for Anthropic**: Another MCP protocol implementation
+  - **CRITICAL for Anthropic**: MCP protocol implementation
   - Shows LLM-aware design (fuzzy matching, progressive disclosure)
   - System integration expertise
 
@@ -159,7 +141,6 @@ optimization.
 
 | Project          | Anthropic  | OpenAI     | DeepMind | Meta     | Vercel     | xAI      |
 | ---------------- | ---------- | ---------- | -------- | -------- | ---------- | -------- |
-| MCP Hubby        | ⭐⭐⭐⭐⭐ | ⭐⭐⭐     | ⭐⭐⭐   | ⭐⭐⭐   | ⭐⭐⭐⭐   | ⭐⭐⭐   |
 | machina          | ⭐⭐⭐⭐⭐ | ⭐⭐⭐     | ⭐⭐⭐   | ⭐⭐⭐   | ⭐⭐⭐     | ⭐⭐⭐   |
 | Carmenta         | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐   | ⭐⭐⭐⭐ |
 | ai-coding-config | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐   | ⭐⭐⭐   | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
@@ -172,8 +153,7 @@ optimization.
 - **Total Lines of Production Code**: 100K+ across all projects
 - **Test Files**: 500+ across Python and TypeScript projects
 - **Commits**: 1,500+ across active projects
-- **MCP Implementations**: 2 (MCP Hubby, machina)
+- **MCP Implementations**: 1 (machina)
 - **Published Packages**: 3 (PyPI: claude_telemetry, heart-centered-prompts; npm:
   heart-centered-prompts)
-- **Service Integrations**: 25+ via MCP Hubby
 - **Specialized Agents**: 24 in ai-coding-config

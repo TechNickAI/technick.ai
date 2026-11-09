@@ -12,7 +12,6 @@
 ## Open Source Projects
 
 - [Carmenta](https://carmenta.ai): Unified AI platform with memory persistence and voice
-- [MCP Hubby](https://mcphubby.ai): Production MCP gateway with 95% context reduction through progressive disclosure
 - [claude_telemetry](https://github.com/TechNickAI/claude_telemetry): Observability wrapper for Claude Code with OTEL integration
 - [ai-coding-config](https://github.com/TechNickAI/ai-coding-config): Claude Code plugin marketplace and Cursor configuration library
 - [heart-centered-prompts](https://github.com/technickai/heart-centered-prompts): AI system prompts using heart-centered principles
